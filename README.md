@@ -4,6 +4,87 @@
 
 <!-- LOG -->
 
+## 2026-12-07 주간 요약
+
+### [MotionEVA: Real-Time Streaming Text-to-Motion Synthesis with Empirical Variational Autoencoders](http://arxiv.org/abs/2612.07664v1)
+*Riku Takahashi, Ryugo Morita, Stanislav Frolov 외 · 2026-12-04*
+
+**🏷️ 논문 종류:** 새로운 방법론 제안
+
+**🎯 목적:** 시간에 따라 주어지는 문장에 맞춰 실시간으로 끊김 없이 자연스러운 3차원 움직임을 빠르게 만들어내는 기술을 개발하는 것
+
+**🔧 방법론**
+- 실시간 스트리밍 생성에 특화된 경험적 오토인코더(Empirical Variational Autoencoder) 구조 도입
+- 문장이 바뀔 때 이를 모델이 즉시 알아차리게 돕는 '스위치 토큰' 사용
+- 실시간 상황에 맞춰 이미지나 움직임을 더 잘 통제하는 기술인 분류기 없는 가이던스(classifier-free guidance)를 조정하는 선형 방식 적용
+
+**📌 결론**
+- 첫 프레임이 나오는 지연 시간을 대폭 줄이면서도 높은 품질의 움직임을 생성함
+- 실시간으로 지연이 발생하는 까다로운 평가 환경에서도 기존 방법들보다 뛰어난 전체 성능을 보여줌
+
+### [CycleDrift: One-Step Unpaired Image Translation with Drifting Models](http://arxiv.org/abs/2612.07383v1)
+*Diego Hernández Antón, Serkan Sulun, Yuanzhi Zhu 외 · 2026-12-04*
+
+**🏷️ 논문 종류:** 새로운 방법론 제안
+
+**🎯 목적:** 여러 단계를 거쳐 이미지를 만드는 기존 확산 모델의 느린 속도 문제를 해결하고, 짝이 없는 이미지 간의 변환을 단 한 번의 과정으로 빠르고 자연스럽게 수행하기 위함.
+
+**🔧 방법론**
+- 여러 번 노이즈를 제거하는 대신 단 한 번에 이미지를 생성하는 최신 드리프트 모델(Drifting models) 활용
+- 서로 다른 두 스타일의 이미지를 상호 변환할 때 원래의 의미를 유지하도록 돕는 순환 일관성(Cycle consistency) 기법 적용
+- 이산적인 숨겨진 코드(latent codes)를 활용하여 하나의 입력에서 다양한 스타일의 결과물이 나오도록 다중모드(Multimodality) 지원
+
+**📌 결론**
+- 기존 최고 성능의 이미지 변환 확산 모델과 비슷한 수준의 고화질 이미지를 생성하면서도 처리 속도는 약 296배 향상됨
+- 별도의 복잡한 적대적 학습(adversarial loss) 없이도 안정적이고 다양한 스타일 변환이 가능함을 입증함
+
+### [GaitDiffusion: Diffusion-based Gait Generation Conditioned on Parkinson's Severity](http://arxiv.org/abs/2612.07329v1)
+*Damián Benasco, Abián Torres, David Rodriguez-Cianca 외 · 2026-12-04*
+
+**🏷️ 논문 종류:** 새로운 방법론 제안
+
+**🎯 목적:** 파킨슨병의 심각도에 따라 환자의 전신 걸음걸이(보행) 움직임을 자연스럽게 생성하는 인공지능 모델을 개발하는 것입니다.
+
+**🔧 방법론**
+- 움직임 데이터를 압축하여 의학적 특징이 담긴 작은 표현 공간으로 변환하는 오토인코더 사용
+- 노이즈를 제거하며 이미지를 생성하는 확산 모델(Diffusion Transformer)을 활용해 원하는 파킨슨병 심각도에 맞는 보행 생성
+- 관절의 움직임 범위를 정확하게 맞추기 위한 별도의 손실 함수 적용
+
+**📌 결론**
+- 파킨슨병의 심각도가 높아짐에 따라 보행 시 다리 움직임의 범위가 자연스럽게 줄어드는 현상을 정확하게 표현했습니다.
+- 생성된 보행 데이터를 실제 환자의 데이터와 비교했을 때, 병의 심각도를 84.4%의 정확도로 올바르게 분류해 냈습니다.
+- 기존의 비확산 방식들과 견줄 만한 성능을 내면서도, 더 단순하고 학습하기 쉬운 보행 생성 모델임을 입증했습니다.
+
+### [Likelihood Is Not Sample Quality: Correcting Generative Model Scores for Local Entropy across Text, Images, and Proteins](http://arxiv.org/abs/2612.07252v1)
+*Francesco Calvanese, Jorge Fernandez-de-Cossio-Diaz, Lorenzo Rosset 외 · 2026-12-04*
+
+**🏷️ 논문 종류:** 새로운 방법론 제안
+
+**🎯 목적:** 생성 모델이 매긴 점수(확률)가 실제 이미지 등의 생성 품질을 제대로 반영하지 못하는 문제를 해결하기 위해, 국소적인 경우의 수를 고려한 새로운 평가 지표를 제안합니다.
+
+**🔧 방법론**
+- 통계 물리학의 관점을 적용하여 생성된 데이터의 지역적 엔트로피(가능한 상태의 수)를 계산
+- 기존의 확률 값에 엔트로피 보정 값을 더해 실제 품질을 나타내는 '자유 에너지' 기반 점수 산출
+
+**📌 결론**
+- 기존 방식과 달리, 제안된 보정 점수는 확산 모델을 포함한 다양한 생성 모델에서 이미지, 텍스트, 단백질 등 데이터의 실제 생성 품질을 정확하게 평가할 수 있음을 입증함
+
+### [OmniStage: Directable Video Generation by Routing Unaligned Appearance References to Coarse 3D Geometry](http://arxiv.org/abs/2612.06925v1)
+*Jiayi Wu, Zhimin Chen, Rui Zhao 외 · 2026-12-04*
+
+**🏷️ 논문 종류:** 새로운 방법론 제안
+
+**🎯 목적:** 복잡한 3D 공간과 카메라 움직임을 제어하면서, 각 등장인물과 배경의 외형을 따로 지정해 원하는 영상을 직접 만들어내는 기술을 개발하는 것입니다.
+
+**🔧 방법론**
+- 영상의 뼈대 역할을 하는 대략적인 3D 구조와 카메라 움직임에 개별 외형(이미지) 정보를 바로 연결하는 단일 영상 생성 모델 사용
+- 일반 영상으로부터 3D 구조, 물체 간의 연결 관계, 외형 참조 이미지 등을 자동으로 추출하는 학습 데이터 구축 파이프라인 개발
+- 정렬되지 않은 외형 참조 이미지를 유연하게 처리하기 위한 참조 데이터 증강 기법 적용
+
+**📌 결론**
+- 사람, 물체, 카메라의 움직임을 정밀하게 제어하면서도 높은 화질의 영상을 생성할 수 있음을 입증함
+- 기존처럼 여러 단계로 나누어 사전 정렬을 거칠 필요 없이, 하나의 모델 안에서 외형과 3D 제어 정보를 동시에 학습하는 효과적인 방식을 제시함
+
 ## 2026-11-02 주간 요약
 
 ### [Locality-Controlled Out-of-Distribution Guidance for Robust Regulatory DNA Sequence Design](http://arxiv.org/abs/2610.41736v1)
